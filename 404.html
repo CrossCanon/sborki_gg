@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sborki.top — закрыт</title>
+<meta name="description" content="sborki.top официально закрыт.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14141a">
+<!-- Предзагрузка картинки для максимального приоритета -->
+<link rel="preload" href="sad.webp" as="image" type="image/webp" fetchpriority="high">
+<style>
+  :root{
+    --bg:#14141a;
+    --fg:#f2f3f5;
+    --muted:#9aa0ad;
+    --line:rgba(255,255,255,.09);
+    --lime:#c8ff00;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+    background:var(--bg);
+    color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* ---------- канвас ---------- */
+  #bg-canvas{
+    position:fixed;top:0;left:0;
+    width:100%;height:100%;
+    z-index:0;pointer-events:none;display:block;
+  }
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 34%, transparent 30%, rgba(10,10,14,.55) 100%);
+  }
+
+  /* ---------- контент ---------- */
+  main{
+    position:relative;z-index:2;
+    flex:1 0 auto;
+    display:grid;place-items:center;
+    padding:56px 24px;
+  }
+  .content{max-width:620px;width:100%;text-align:center}
+
+  .reveal{
+    opacity:0;transform:translateY(14px);
+    animation:reveal .9s cubic-bezier(.22,1,.36,1) forwards;
+    animation-delay:var(--d,0ms);
+  }
+  @keyframes reveal{to{opacity:1;transform:none}}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 15px;
+    border:1px solid var(--line);border-radius:999px;
+    background:rgba(20,20,26,.55);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .dot{
+    width:6px;height:6px;border-radius:50%;background:#f87171;
+    box-shadow:0 0 0 0 rgba(248,113,113,.55);
+    animation:pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(248,113,113,.5)}
+    70%{box-shadow:0 0 0 9px rgba(248,113,113,0)}
+    100%{box-shadow:0 0 0 0 rgba(248,113,113,0)}
+  }
+
+  /* ---------- логотип ---------- */
+  .logo{
+    position:relative;display:inline-block;margin-top:30px;
+    animation:float 7s ease-in-out infinite;
+  }
+  .logo svg{
+    display:block;width:112px;height:112px;
+    filter:drop-shadow(0 12px 40px rgba(200,255,0,.18));
+  }
+  .logo-glow{
+    position:absolute;inset:-40%;z-index:-1;border-radius:50%;
+    background:radial-gradient(circle, rgba(200,255,0,.16), transparent 62%);
+    animation:breathe 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.5;transform:scale(.95)}
+    50%{opacity:1;transform:scale(1.08)}
+  }
+
+  /* ---------- фото над текстом ---------- */
+  .hero-photo {
+    margin: 32px auto 0;
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 12px 30px rgba(200, 255, 0, 0.15));
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 1s; /* Чуть смещаем анимацию, чтобы не совпадала с логотипом */
+  }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+  }
+
+  h1{
+    margin:26px 0 0;
+    font-size:clamp(28px, 6.2vw, 40px);
+    line-height:1.14;letter-spacing:-.022em;font-weight:600;
+  }
+
+  /* ---------- цитата ---------- */
+  .quote{margin:22px auto 0;max-width:500px}
+  .quote blockquote{
+    margin:0;
+    font-size:17px;line-height:1.55;font-style:italic;
+    color:var(--fg);opacity:.9;
+  }
+  .quote figcaption{
+    margin-top:8px;
+    font-size:12.5px;letter-spacing:.04em;color:var(--muted);
+  }
+  .quote figcaption::before{content:"— "}
+
+  p{
+    margin:18px 0 0;
+    color:var(--muted);
+    font-size:15.5px;line-height:1.7;
+  }
+
+  a{
+    color:var(--fg);
+    text-decoration:underline;
+    text-decoration-color:rgba(255,255,255,.3);
+    text-underline-offset:3px;
+    transition:color .25s, text-decoration-color .25s;
+  }
+  a:hover{color:#fff;text-decoration-color:var(--lime)}
+
+  /* ---------- аккордеон ---------- */
+  .faq{
+    margin:40px auto 0;
+    text-align:left;
+    border-top:1px solid var(--line);
+  }
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 4px;
+    font-size:15.5px;font-weight:500;color:var(--fg);
+    transition:color .25s;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{color:#fff}
+  .faq summary::after{
+    content:"+";
+    flex:0 0 auto;
+    font-size:20px;line-height:1;color:var(--muted);
+    transition:color .25s;
+  }
+  .faq details[open] summary::after{content:"−";color:var(--lime)}
+  .faq .answer{
+    padding:0 4px 20px;
+    color:var(--muted);font-size:15px;line-height:1.7;
+    animation:faqIn .35s ease;
+  }
+  .faq .answer p{margin:0 0 10px}
+  .faq .answer p:last-child{margin-bottom:0}
+  @keyframes faqIn{
+    from{opacity:0;transform:translateY(-4px)}
+    to{opacity:1;transform:none}
+  }
+
+  /* ---------- QR ---------- */
+  .qr{margin:44px 0 0}
+  .qr-frame{
+    display:inline-block;padding:10px;border-radius:20px;
+    background:#f4f5f7;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.08),
+      0 24px 60px -24px rgba(200,255,0,.45);
+  }
+  .qr-frame img,
+  .qr-placeholder{
+    display:block;width:150px;height:150px;border-radius:12px;
+  }
+  .qr-frame img{object-fit:cover}
+  .qr-placeholder{
+    display:grid;place-items:center;
+    border:1.5px dashed #c3c7d0;color:#9aa1ae;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .qr figcaption{
+    margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.02em;
+  }
+
+  /* ---------- кнопки донатов ---------- */
+  .donate-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-donate {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(20, 20, 26, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+  }
+
+  .btn-donate svg {
+    opacity: 0.7;
+    transition: opacity 0.25s ease, color 0.25s ease;
+  }
+
+  .btn-donate:hover {
+    color: var(--fg);
+    border-color: rgba(200, 255, 0, 0.4);
+    background: rgba(200, 255, 0, 0.08);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-donate:hover svg {
+    opacity: 1;
+    color: var(--lime);
+  }
+
+  /* ---------- подвал ---------- */
+  footer{
+    position:relative;z-index:2;flex:0 0 auto;
+    padding:0 24px 28px;text-align:center;
+    font-size:12.5px;color:rgba(154,160,173,.65);letter-spacing:.03em;
+  }
+
+  @media (max-width:480px){
+    main{padding:48px 20px}
+    .logo svg{width:92px;height:92px}
+    .hero-photo{width:140px;height:140px}
+    .qr-frame img,.qr-placeholder{width:132px;height:132px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<main>
+  <div class="content">
+
+    <!-- ЛОГОТИП (sad.webp) -->
+        <!-- ТЕСТОВЫЙ ЛОГОТИП -->
+    <div style="margin-top: 30px; text-align: center;">
+      <img src="sad.webp" alt="Логотип" style="width: 150px; height: auto; display: inline-block;">
+    </div>
+
+    <h1 class="reveal" style="--d:220ms">Тут больше ничего нет :(</h1>
+
+    <figure class="quote reveal" style="--d:300ms">
+      <blockquote>«То, что мы называем началом, часто является концом. Сделать конец — значит сделать начало».</blockquote>
+      <figcaption>Т.С. Элиот, «Литл Гиддинг»</figcaption>
+    </figure>
+
+    <p class="reveal" style="--d:380ms">
+      К сожалению, а может, и к счастью, <strong>sborki.top</strong> официально закрыт.
+      Если вы пришли от стримера, чтобы посмотреть его сборку, — её здесь больше нет.
+    </p>
+
+    <section class="faq reveal" style="--d:460ms" aria-label="Вопросы и ответы">
+
+      <details>
+        <summary>Что случилось с сайтом?</summary>
+        <div class="answer">
+          <p>«Сайт нашёл свою аудиторию, и многим он нравился. Почему же его закрыли?» К сожалению, даже этого не всегда достаточно.</p>
+          <p>Я долго думал о судьбе сайта и его будущем и не увидел перспектив для развития. Я мог оставить его как есть, отшлифовать дизайн и UX, но этот путь мне не подходил. К тому же накопилось много личных причин, а одна глупая история с хостингом окончательно поставила точку в моих рассуждениях.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Может ли сайт когда-нибудь вернуться?</summary>
+        <div class="answer">
+          <p>Никогда не говори никогда. Но в планах этого нет.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Что ты собираешься делать дальше?</summary>
+        <div class="answer">
+          <p>Есть идеи, которые можно попробовать. Это будет что-то новым для сталзона в целом. Именно такой путь я вижу для развития в разработке.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Можно ли купить сайт?</summary>
+        <div class="answer">
+          <p>Да. Мои наработки и весь код сайта можно купить. Напишите в Telegram: <a href="https://t.me/malinade" target="_blank" rel="noopener">@malinade</a>.</p>
+        </div>
+      </details>
+
+    </section>
+
+    <!-- QR и кнопки -->
+    <figure class="qr reveal" style="--d:560ms">
+      <figcaption>Если вдруг хотите поблагодарить, или замотивировать на будущие проекты</figcaption>
+	  <figcaption><figcaption/>
+	  <div class="qr-frame">
+        <img src="qrcode.png" alt="QR-код для донатов">
+      </div>
+      
+      
+      <!-- Кнопки быстрого перехода -->
+      <div class="donate-buttons">
+        <a href="https://www.donationalerts.com/r/crosscanon" target="_blank" rel="noopener" class="btn-donate" aria-label="DonationAlerts">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+          <span>DonationAlerts</span>
+        </a>
+        
+        <a href="https://t.me/malinade" target="_blank" rel="noopener" class="btn-donate" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+      </div>
+    </figure>
+
+  </div>
+</main>
+
+<footer class="reveal" style="--d:660ms">Любимчик до самого конца - sborki.top</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  /* константы 1:1 из BackgroundCanvas.tsx */
+  var CELL = 32;
+  var CYCLE_MS = 20000;
+  var SOLID = '#14141A';
+  var V_RGB = '200, 255, 0';
+  var H_RGB = '160, 180, 230';
+  var BASE_ALPHA = 0.02;
+  var GLOW_STRENGTH = 0.05;
+  var STATIC_PHASE = 0.18;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var width = 0, height = 0;
+  var mode = 'grid';
+  var raf = null;
+
+  function resizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function easeInOut(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function renderSolid() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = SOLID;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function renderGrid(phase) {
+    ctx.clearRect(0, 0, width, height);
+
+    var moveT = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+    var eased = easeInOut(moveT);
+    var leftCenter = eased * width;
+    var rightCenter = (1 - eased) * width;
+    var zoneWidth = width / 5;
+
+    function getGlow(x) {
+      var dLeft = Math.abs(x - leftCenter);
+      var dRight = Math.abs(x - rightCenter);
+      var leftGlow = dLeft < zoneWidth ? 1 - dLeft / zoneWidth : 0;
+      var rightGlow = dRight < zoneWidth ? 1 - dRight / zoneWidth : 0;
+      var raw = Math.max(leftGlow, rightGlow);
+      return raw * raw;
+    }
+
+    var cols = Math.ceil(width / CELL) + 1;
+    var rows = Math.ceil(height / CELL) + 1;
+    ctx.lineWidth = 1;
+
+    for (var i = 0; i < cols; i++) {
+      var x = i * CELL;
+      var vAlpha = BASE_ALPHA + getGlow(x) * GLOW_STRENGTH;
+      if (vAlpha < 0.005) continue;
+      ctx.strokeStyle = 'rgba(' + V_RGB + ', ' + vAlpha + ')';
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, 0);
+      ctx.lineTo(x + 0.5, height);
+      ctx.stroke();
+    }
+
+    for (var j = 0; j < rows; j++) {
+      var y = j * CELL;
+      for (var k = 0; k < cols; k++) {
+        var x0 = k * CELL;
+        var cx = x0 + CELL / 2;
+        var hAlpha = BASE_ALPHA + getGlow(cx) * GLOW_STRENGTH;
+        if (hAlpha < 0.005) continue;
+        ctx.strokeStyle = 'rgba(' + H_RGB + ', ' + hAlpha + ')';
+        ctx.beginPath();
+        ctx.moveTo(x0, y + 0.5);
+        ctx.lineTo(x0 + CELL, y + 0.5);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function stopLoop() {
+    if (raf !== null) {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+  }
+
+  function startLoop() {
+    stopLoop();
+    function tick(now) {
+      if (mode !== 'grid' || document.hidden) { raf = null; return; }
+      renderGrid((now % CYCLE_MS) / CYCLE_MS);
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function applyMode() {
+    if (mode === 'solid') {
+      stopLoop();
+      renderSolid();
+    } else if (reduceMotion) {
+      stopLoop();
+      renderGrid(STATIC_PHASE);
+    } else {
+      startLoop();
+    }
+  }
+
+  resizeCanvas();
+  applyMode();
+
+  window.addEventListener('resize', function () {
+    resizeCanvas();
+    applyMode();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopLoop();
+    else applyMode();
+  });
+
+  window.setBackgroundMode = function (next) {
+    mode = next === 'solid' ? 'solid' : 'grid';
+    applyMode();
+  };
+})();
+</script>
+
+</body>
+</html>
